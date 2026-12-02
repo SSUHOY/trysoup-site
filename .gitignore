@@ -1,4 +1,3 @@
-# Logs
 logs
 *.log
 npm-debug.log*
@@ -7,30 +6,24 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Dependencies
 node_modules
 .pnp
 .pnp.js
 
-# Build output
 dist
 dist-ssr
 *.tsbuildinfo
 
-# Vite / tooling caches
 .vite
 .cache
 
-# Environment / local overrides
 .env
 .env.*
 !.env.example
 *.local
 
-# Test / coverage
 coverage
 
-# Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -41,3 +34,6 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+.clinerules
+fixtures/site.40.json
