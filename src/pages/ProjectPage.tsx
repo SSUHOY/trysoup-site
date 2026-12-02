@@ -27,7 +27,6 @@ function ProjectLinks({ links }: { links: NormalizedLink[] }) {
 }
 
 function ProjectPageHeader({ project }: { project: NormalizedProject }) {
-
   const [imageFailed, setImageFailed] = useState(false)
   const showMedia = Boolean(project.image) && !imageFailed
 
@@ -84,7 +83,7 @@ export function ProjectPage({ data, id }: ProjectPageProps) {
     )
   }
 
-const copyInstall = async () => {
+  const copyInstall = async () => {
     if (!project.install) return
 
     const writeFallback = (text: string) => {
@@ -131,7 +130,7 @@ const copyInstall = async () => {
     .map((childId) => data.projects.find((item) => item.id === childId))
     .filter((item): item is NormalizedProject => item !== undefined)
 
-const hasDetails =
+  const hasDetails =
     Boolean(project.category) || Boolean(project.license) || project.tags.length > 0
   return (
     <article className="project">

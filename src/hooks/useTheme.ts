@@ -18,7 +18,7 @@ function getStoredTheme(): Theme | null {
       return value
     }
   } catch {
-    // Storage can be unavailable (private mode) — fall back to system theme.
+    // localStorage can be unavailable (private mode); fall back to the default.
   }
   return null
 }
@@ -28,10 +28,6 @@ export interface ThemeController {
   toggleTheme: () => void
 }
 
-/**
- * Theme controller: defaults to `prefers-color-scheme`, remembers an explicit
- * choice in localStorage, and keeps `<html data-theme>` in sync.
- */
 export function useTheme(): ThemeController {
   const [preference, setPreference] = useState<Theme | null>(() => getStoredTheme())
   const [systemTheme, setSystemTheme] = useState<Theme>(() => getSystemTheme())

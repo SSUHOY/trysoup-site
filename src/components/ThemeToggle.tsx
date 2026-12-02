@@ -5,7 +5,6 @@ export interface ThemeToggleProps {
   onToggle: () => void
 }
 
-/** Light/dark theme switch. Icon is inline SVG — no external assets. */
 export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
   const nextTheme = theme === 'dark' ? 'light' : 'dark'
   const label = `Switch to ${nextTheme} theme`

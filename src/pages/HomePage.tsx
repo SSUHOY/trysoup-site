@@ -9,7 +9,6 @@ export interface HomePageProps {
   data: NormalizedSiteData
 }
 
-/** Unique, non-empty, case-insensitively sorted values (for filter options). */
 function uniqueSorted(values: string[]): string[] {
   const seen = new Set<string>()
   for (const value of values) {
