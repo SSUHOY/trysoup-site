@@ -15,12 +15,10 @@ import {
   splitParagraphs,
 } from './sanitizer.ts'
 
-/** Narrow an unknown value to a plain object (not `null`, not an array). */
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-/** Read the first present key from a record (used for `status_note` aliases). */
 function readField(record: Record<string, unknown>, ...keys: string[]): unknown {
   for (const key of keys) {
     if (Object.prototype.hasOwnProperty.call(record, key)) {
@@ -30,7 +28,6 @@ function readField(record: Record<string, unknown>, ...keys: string[]): unknown 
   return undefined
 }
 
-/** Map a list through a per-item normalizer, dropping rejected (`null`) items. */
 function normalizeList<T>(value: unknown, normalizeItem: (raw: unknown) => T | null): T[] {
   if (!Array.isArray(value)) {
     return []
@@ -109,11 +106,6 @@ function normalizeCompany(raw: unknown): NormalizedCompany {
   }
 }
 
-/**
- * Normalize a single raw project. Only `id` is strictly required to keep a
- * project (it is the routing key); every other field collapses to its empty
- * form. Returns `null` when the project has no usable id.
- */
 function normalizeProject(raw: unknown): NormalizedProject | null {
   if (!isRecord(raw)) {
     return null
@@ -146,15 +138,6 @@ function normalizeProject(raw: unknown): NormalizedProject | null {
   }
 }
 
-/**
- * Second pass: turn raw `parent` references into a consistent, bidirectional
- * hierarchy built purely from the parsed projects.
- *
- * - a `parent` that does not exist in the set is dropped to `null`;
- * - a project can never be its own parent;
- * - reference cycles (A -> B -> A) are broken;
- * - `childrenIds` is filled in data order, without duplicates.
- */
 function linkHierarchy(projects: NormalizedProject[]): void {
   const byId = new Map<string, NormalizedProject>()
   for (const project of projects) {
@@ -173,7 +156,6 @@ function linkHierarchy(projects: NormalizedProject[]): void {
     }
   }
 
-  // Break cycles by walking up each chain and clearing the link that closes it.
   for (const project of projects) {
     if (project.parentId === null) {
       continue
@@ -202,10 +184,6 @@ function linkHierarchy(projects: NormalizedProject[]): void {
   }
 }
 
-/**
- * Entry point: turn an arbitrary parsed JSON value into `NormalizedSiteData`.
- * Never throws and never produces `null`/`undefined` inside the result.
- */
 export function normalizeSiteData(raw: unknown): NormalizedSiteData {
   const record = isRecord(raw) ? raw : {}
   const rawProjects = Array.isArray(record.projects) ? record.projects : []

@@ -31,6 +31,12 @@ at runtime. No server-side rendering, no rewrites, no external requests.
 - `vite.config.ts` sets `base: "./"`.
 - `dist/` can be served by any static file server with `index.html` at the root,
   for example `python3 -m http.server` from inside `dist/`.
+- `scripts/inline-dist.mjs` (run by `npm run build`) inlines the built JS and CSS
+  into `dist/index.html`, so the whole build is a single self-contained page.
+- The page always loads its content at runtime with `fetch("./site.json")` (a
+  relative path next to `index.html`), so swapping `site.json` next to the built
+  page updates the site with no rebuild. To try it, serve the folder with a plain
+  static server (`cd dist && python3 -m http.server`) and replace `dist/site.json`.
 
 ## Safety & robustness
 

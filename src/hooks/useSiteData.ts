@@ -7,10 +7,6 @@ export type SiteDataState =
   | { status: 'ready'; data: NormalizedSiteData; error: null }
   | { status: 'error'; data: null; error: string }
 
-/**
- * Load `./site.json` (relative to the deployed `index.html`) and normalize it.
- * Handles loading / ready / error states and cancels the request on unmount.
- */
 export function useSiteData(url = './site.json'): SiteDataState {
   const [state, setState] = useState<SiteDataState>({
     status: 'loading',
@@ -22,7 +18,11 @@ export function useSiteData(url = './site.json'): SiteDataState {
     let active = true
     const controller = new AbortController()
 
-    fetch(url, { signal: controller.signal, headers: { Accept: 'application/json' } })
+    fetch(url, {
+      signal: controller.signal,
+      cache: 'no-store',
+      headers: { Accept: 'application/json' },
+    })
       .then((response) => {
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`)

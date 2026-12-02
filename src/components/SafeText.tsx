@@ -15,11 +15,9 @@ export type SafeTextTag =
   | 'figcaption'
 
 export interface SafeTextProps {
-  /** Plain text from the data set. Rendered verbatim as text, never as HTML. */
   text?: string | null
   as?: SafeTextTag
   className?: string
-  /** Preserve single line breaks inside the text (for multi-line paragraphs). */
   multiline?: boolean
 }
 
@@ -29,11 +27,6 @@ function buildClassName(tag: SafeTextTag, multiline: boolean, extra?: string): s
     .join(' ')
 }
 
-/**
- * Renders a data-provided string as plain text with `dir="auto"` (correct for
- * LTR/RTL and mixed scripts) and long-word wrapping. Returns nothing for empty
- * values, so no empty elements or boxes end up in the DOM.
- */
 export function SafeText({ text, as = 'span', className, multiline = false }: SafeTextProps) {
   if (text === undefined || text === null || text === '') {
     return null

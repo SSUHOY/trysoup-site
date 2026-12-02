@@ -1,6 +1,3 @@
-/* ------------------------------------------------------------------ *
- * Buttons
- * ------------------------------------------------------------------ */
 .button {
   display: inline-flex;
   align-items: center;
@@ -28,9 +25,6 @@ a.button:hover {
   text-decoration: none;
 }
 
-/* ------------------------------------------------------------------ *
- * Chips / links / tags
- * ------------------------------------------------------------------ */
 .chip {
   display: inline-flex;
   align-items: center;
@@ -106,9 +100,6 @@ a.button:hover {
   object-fit: contain;
 }
 
-/* ------------------------------------------------------------------ *
- * Status badge
- * ------------------------------------------------------------------ */
 .status-badge {
   display: inline-flex;
   align-items: center;
@@ -147,9 +138,6 @@ a.button:hover {
   color: var(--status-archived);
 }
 
-/* ------------------------------------------------------------------ *
- * Theme toggle
- * ------------------------------------------------------------------ */
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -205,8 +193,6 @@ a.button:hover {
   font: inherit;
 }
 
-/* Replace the native dropdown arrow (which the browser pins to the very edge
-   of the control) with a custom chevron inset from the right border. */
 select.filters__control {
   padding-right: calc(var(--space-3) + 1.35rem);
   appearance: none;
