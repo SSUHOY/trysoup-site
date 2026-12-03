@@ -19,7 +19,7 @@ function ProjectLinks({ links }: { links: NormalizedLink[] }) {
     <ul className="link-list">
       {links.map((link, index) => (
         <li className="link-list__item" key={`${link.url ?? link.label}-${index}`}>
-          <SafeLink className="chip chip--link" url={link.url} label={link.label} />
+          <SafeLink className="chip chip--link" url={link.url} label={link.label} kind={link.kind} />
         </li>
       ))}
     </ul>
