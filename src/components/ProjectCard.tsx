@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import type { NormalizedProject } from '../data/schema.ts'
 import { projectHref } from '../hooks/useHashRoute.ts'
 import { SafeImage } from './SafeImage.tsx'
@@ -22,7 +22,7 @@ function truncateWords(text: string, maxLength: number): string {
   return cut.replace(/[\s.,;:!?–—-]+$/u, '')
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export const ProjectCard = memo(({ project }: ProjectCardProps) => {
   const { id, name, tagline, summary, audience, status, category, tags, image, featured } = project
 
   const [imageFailed, setImageFailed] = useState(false)
@@ -93,4 +93,4 @@ export function ProjectCard({ project }: ProjectCardProps) {
       </a>
     </li>
   )
-}
+});
