@@ -105,12 +105,12 @@ export function HomePage({ data }: HomePageProps) {
           <ul className="link-list hero__links">
             {emailHref ? (
               <li className="link-list__item">
-                <SafeLink className="chip chip--link" url={emailHref} label={company.email ?? ''} />
+                <SafeLink className="chip chip--link" url={emailHref} label={company.email ?? ''} kind="email" />
               </li>
             ) : null}
             {company.links.map((link, index) => (
               <li className="link-list__item" key={`${link.url ?? link.label}-${index}`}>
-                <SafeLink className="chip chip--link" url={link.url} label={link.label} />
+                <SafeLink className="chip chip--link" url={link.url} label={link.label} kind={link.kind} />
               </li>
             ))}
           </ul>
@@ -124,8 +124,8 @@ export function HomePage({ data }: HomePageProps) {
           </h2>
           <p className="section-head__count">
             {filtered.length === projects.length
-              ? `${projects.length}`
-              : `${filtered.length} / ${projects.length}`}
+              ? `${projects.length} ${projects.length === 1 ? 'project' : 'projects'}`
+              : `Showing ${filtered.length} of ${projects.length}`}
           </p>
         </div>
 

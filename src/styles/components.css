@@ -28,6 +28,7 @@ a.button:hover {
 .chip {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-1);
   max-width: 100%;
   min-width: 0;
   padding: var(--space-1) var(--space-3);
@@ -38,6 +39,11 @@ a.button:hover {
   color: var(--text);
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+.chip__icon {
+  flex: none;
+  color: currentColor;
 }
 
 .chip--link {
@@ -75,14 +81,27 @@ a.button:hover {
 }
 
 .tag {
+  display: flex;
+  align-items: center;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+  gap: 4px;
   max-width: 100%;
   padding: 2px var(--space-2);
   background: var(--surface-muted);
   border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-pill);
+  border-left: none;
   font-size: var(--text-xs);
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+.tag::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #9aa0a6;
 }
 
 .safe-link {
@@ -104,7 +123,6 @@ a.button:hover {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  max-width: 100%;
   padding: 2px var(--space-2);
   border: var(--border-width) solid currentColor;
   border-radius: var(--radius-pill);
@@ -112,6 +130,8 @@ a.button:hover {
   font-weight: 600;
   color: var(--status-unknown);
   overflow-wrap: anywhere;
+  flex-shrink: 0; 
+  white-space: nowrap;
 }
 
 .status-badge__dot {

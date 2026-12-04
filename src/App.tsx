@@ -75,12 +75,13 @@ export default function App() {
                       className="chip chip--link"
                       url={emailHref}
                       label={company.email ?? ''}
+                      kind="email"
                     />
                   </li>
                 ) : null}
                 {company.links.map((link, index) => (
                   <li className="link-list__item" key={`${link.url ?? link.label}-${index}`}>
-                    <SafeLink className="chip chip--link" url={link.url} label={link.label} />
+                    <SafeLink className="chip chip--link" url={link.url} label={link.label} kind={link.kind} />
                   </li>
                 ))}
               </ul>

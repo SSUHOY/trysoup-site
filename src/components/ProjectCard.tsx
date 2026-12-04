@@ -9,29 +9,54 @@ export interface ProjectCardProps {
   project: NormalizedProject
 }
 
+const AUDIENCE_MAX_LENGTH = 90
+
+function truncateWords(text: string, maxLength: number): string {
+  const collapsed = text.replace(/\s+/g, ' ').trim()
+  if (collapsed.length <= maxLength) {
+    return collapsed
+  }
+  const slice = collapsed.slice(0, maxLength)
+  const lastSpace = slice.lastIndexOf(' ')
+  const cut = lastSpace > 0 ? slice.slice(0, lastSpace) : slice
+  return cut.replace(/[\s.,;:!?–—-]+$/u, '')
+}
+
 export function ProjectCard({ project }: ProjectCardProps) {
-  const { id, name, tagline, summary, status, category, tags, image, featured } = project
+  const { id, name, tagline, summary, audience, status, category, tags, image, featured } = project
 
   const [imageFailed, setImageFailed] = useState(false)
-  const showMedia = Boolean(image) && !imageFailed
+  const showImage = Boolean(image) && !imageFailed
+  const audienceText = audience ? truncateWords(audience, AUDIENCE_MAX_LENGTH) : ''
 
   return (
     <li className="project-card">
-      {showMedia ? (
-        <div className="project-card__media">
-          <SafeImage src={image} alt={name} className="project-card__image" onLoadError={() => setImageFailed(true)} />
-        </div>
-      ) : null}
-
-      <div className="project-card__body">
+      <a className="project-card__link" href={projectHref(id)}>
         <div className="project-card__head">
-          <h3 className="project-card__title">
-            <a className="project-card__link" href={projectHref(id)} dir="auto">
+          {showImage ? (
+            <div className="project-card__thumb" aria-hidden="true">
+              <SafeImage
+                src={image}
+                alt=""
+                className="project-card__image"
+                onLoadError={() => setImageFailed(true)}
+              />
+            </div>
+          ) : null}
+          <div className="project-card__heading">
+            <h3 className="project-card__title" dir="auto">
               {name || id}
-            </a>
-          </h3>
-          <StatusBadge status={status} />
+            </h3>
+            <StatusBadge status={status} />
+          </div>
         </div>
+
+        {audienceText ? (
+          <p className="project-card__audience">
+            <span className="project-card__audience-label">For:</span>{' '}
+            <SafeText as="span" text={audienceText} />
+          </p>
+        ) : null}
 
         {tagline ? (
           <SafeText as="p" className="project-card__tagline" text={tagline} />
@@ -58,7 +83,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
             ) : null}
           </div>
         ) : null}
-      </div>
+
+        <span className="project-card__cta">
+          View project
+          <span className="project-card__cta-arrow" aria-hidden="true">
+            →
+          </span>
+        </span>
+      </a>
     </li>
   )
 }
