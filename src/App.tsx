@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import type { MouseEvent } from 'react'
 import { useSiteData } from './hooks/useSiteData.ts'
 import { homeHref, useHashRoute } from './hooks/useHashRoute.ts'
@@ -24,8 +24,15 @@ export default function App() {
     }
   }, [siteData])
 
-  const company = siteData.status === 'ready' ? siteData.data.company : null
-  const emailHref = company?.email ? `mailto:${company.email}` : null
+  const company = useMemo(() => 
+    siteData.status === 'ready' ? siteData.data.company : null,
+    [siteData.status, siteData.data]
+  )
+  
+  const emailHref = useMemo(() => 
+    company?.email ? `mailto:${company.email}` : null,
+    [company?.email]
+  )
 
   const skipToContent = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault()
